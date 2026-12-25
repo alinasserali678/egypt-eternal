@@ -548,6 +548,17 @@ td { color: var(--muted); }
 
 :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
 
+/* ---------- mobile header ---------- */
+@media (max-width: 700px) {
+  .site-head__inner { flex-wrap: wrap; gap: 6px 8px; padding-block: 8px; }
+  .brand { flex: 1 1 100%; flex-direction: row; align-items: baseline; gap: 10px; margin-inline-end: 0; }
+  .brand__ar { font-size: 1.15rem; white-space: nowrap; }
+  .brand__en { font-size: 0.52rem; letter-spacing: 0.2em; white-space: nowrap; }
+  .langs { margin-inline-start: 0; margin-inline-end: auto; gap: 3px; }
+  .lang { font-size: 0.72rem; padding: 2px 8px; }
+  .nav-toggle { padding: 5px 12px; font-size: 0.82rem; }
+}
+
 .page-sec { border-top: 1px solid var(--line-soft); }
 .page-sec:first-child { border-top: 0; }
 .page-sec .hero { min-height: min(42vh, 340px); padding-block: 56px 44px; }
