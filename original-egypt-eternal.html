@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مصر الخالدة | Egypt Eternal</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=El+Messiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--g:#d9b15f;--bg:#090806;--t:#f6efdd}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--t);font-family:"El Messiri",Tahoma,sans-serif;line-height:1.7}
+a{color:var(--g);text-decoration:none}
+button,input{font:inherit;border:1px solid #d9b15f66;background:transparent;color:var(--t);border-radius:30px;padding:6px 18px}
+button{cursor:pointer}button.on{background:var(--g);color:#000}
+nav{position:sticky;top:0;z-index:5;background:#090806e6;backdrop-filter:blur(10px);padding:10px 4%;display:flex;gap:8px;overflow-x:auto;white-space:nowrap}
+.hero{min-height:92vh;display:flex;flex-direction:column;justify-content:flex-end;padding:8% 6%;background:#3a2a14 center/cover}
+.shade{background-image:linear-gradient(transparent 30%,var(--bg))}
+h1,h2{font-family:Cinzel,"El Messiri",serif;color:var(--g)}
+h1{font-size:clamp(2.6rem,9vw,7rem);line-height:1.15;text-shadow:0 4px 30px #000}
+h2{font-size:clamp(1.8rem,4vw,3rem);text-align:center;margin:50px 0 6px}
+main,.pad{padding:0 4%}
+#q{display:block;margin:18px auto;width:min(420px,100%)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+.card{position:relative;height:310px;border:1px solid #d9b15f55;border-radius:110px 110px 12px 12px;overflow:hidden;cursor:pointer;background:#1c170f center top/cover;transition:.4s}
+.card:hover{transform:translateY(-8px);box-shadow:0 12px 40px #d9b15f44}
+.card i{position:absolute;top:35%;width:100%;text-align:center;font-size:4rem;color:#d9b15f66;font-style:normal}
+.card b{position:absolute;bottom:0;width:100%;padding:40px 10px 14px;text-align:center;background:linear-gradient(transparent,#000 70%)}
+.gem{min-height:70vh;margin-top:60px}
+.box{display:inline-block;border:1px solid var(--g);border-radius:16px;padding:20px 30px;margin:8px;text-align:center}
+dialog{margin:auto;max-width:600px;width:92%;max-height:85vh;background:#17130c;color:var(--t);border:1px solid var(--g);border-radius:18px;padding:22px}
+dialog img{display:block;max-width:100%;max-height:380px;margin:auto}
+footer{text-align:center;padding:50px 5%;margin-top:60px;border-top:1px solid #d9b15f55}
+</style>
+</head>
+<body>
+<nav id="langs"></nav>
+<header class="hero" id="hero"><h1 data-t="title"></h1><p data-t="sub"></p></header>
+<nav id="tabs"></nav>
+<main><h2 id="head"></h2><input id="q"><div class="grid" id="grid"></div></main>
+<section class="hero gem" id="gem"><h2 data-t="gem"></h2></section>
+<div class="pad" style="text-align:center">
+<h2 data-t="book"></h2>
+<a class="box" href="https://tickets.gem.eg" target="_blank" rel="noopener"><span data-t="gem"></span><br>tickets.gem.eg</a>
+<a class="box" href="https://egymonuments.com" target="_blank" rel="noopener"><span data-t="more"></span><br>egymonuments.com</a>
+<h2 data-t="stats"></h2><div class="box" id="count"></div> <a class="box" id="dash" target="_blank" data-t="countries"></a>
+</div>
+<footer><p data-t="note"></p><p>تم تصميم الموقع - عبد الرحمن ناصر - علي ناصر</p></footer>
+<dialog id="dlg"></dialog>
+<script>
+const GOAT=""; // كود موقعك في goatcounter.com
+const L=["ar","en","de","zh"];
+const U={
+title:["مصر الخالدة","ETERNAL EGYPT","EWIGES ÄGYPTEN","永恒埃及"],
+sub:["خمسة آلاف عام من العظمة في انتظارك","Five thousand years of wonder await you","Fünftausend Jahre Wunder erwarten dich","五千年的奇迹等待着你"],
+gem:["المتحف المصري الكبير","Grand Egyptian Museum","Großes Ägyptisches Museum","大埃及博物馆"],
+book:["احجز تذكرتك","Book your ticket","Ticket buchen","预订门票"],
+more:["المتاحف والمواقع الأثرية","Museums and sites","Museen und Stätten","博物馆与古迹"],
+stats:["زوار الموقع","Visitors","Besucher","访客"],
+countries:["أكثر الدول زيارة","Top countries","Top-Länder","主要访客国家"],
+off:["العداد غير مفعّل بعد","Counter not activated yet","Zähler noch nicht aktiv","计数器尚未启用"],
+search:["ابحث...","Search...","Suchen...","搜索…"],
+src:["المصدر: ويكيبيديا","Source: Wikipedia","Quelle: Wikipedia","来源：维基百科"],
+close:["إغلاق","Close","Schließen","关闭"],
+note:["هذا موقع غير رسمي ولا يتبع أي جهة حكومية.","This is an unofficial website, not affiliated with any government body.","Dies ist eine inoffizielle Website ohne Verbindung zu Behörden.","本网站为非官方网站，与任何政府机构无关。"]
+};
+const C=[
+[["الفراعنة","Pharaohs","Pharaonen","法老"],"Narmer|Hor-Aha|Djer|Djet|Den (pharaoh)|Khasekhemwy|Djoser|Sneferu|Khufu|Djedefre|Khafre|Menkaure|Shepseskaf|Userkaf|Sahure|Neferirkare Kakai|Nyuserre Ini|Djedkare Isesi|Unas|Teti|Pepi I Meryre|Merenre Nemtyemsaf I|Pepi II|Mentuhotep II|Mentuhotep III|Amenemhat I|Senusret I|Amenemhat II|Senusret II|Senusret III|Amenemhat III|Amenemhat IV|Hor|Sobekhotep IV|Neferhotep I|Apepi|Seqenenre Tao|Kamose|Ahmose I|Amenhotep I|Thutmose I|Thutmose II|Thutmose III|Amenhotep II|Thutmose IV|Amenhotep III|Akhenaten|Smenkhkare|Tutankhamun|Ay|Horemheb|Ramesses I|Seti I|Ramesses II|Merneptah|Seti II|Siptah|Setnakhte|Ramesses III|Ramesses IV|Ramesses V|Ramesses VI|Ramesses VII|Ramesses VIII|Ramesses IX|Ramesses X|Ramesses XI|Smendes|Psusennes I|Amenemope (pharaoh)|Siamun|Shoshenq I|Osorkon I|Osorkon II|Piye|Shabaka|Shebitku|Taharqa|Tantamani|Psamtik I|Necho II|Psamtik II|Apries|Amasis II|Psamtik III|Amyrtaeus|Nepherites I|Hakor|Nectanebo I|Teos of Egypt|Nectanebo II|Alexander the Great|Ptolemy I Soter|Ptolemy II Philadelphus|Ptolemy III Euergetes|Ptolemy IV Philopator|Ptolemy V Epiphanes|Ptolemy VI Philometor|Ptolemy VIII Physcon|Ptolemy XII Auletes"],
+[["الملكات","Queens","Königinnen","王后与女王"],"Neithhotep|Merneith|Hetepheres I|Meresankh III|Khentkaus I|Ankhesenpepi II|Nitocris|Sobekneferu|Tetisheri|Ahhotep I|Ahmose-Nefertari|Ahmose (queen)|Hatshepsut|Mutemwiya|Tiye|Nefertiti|Kiya|Meritaten|Ankhesenamun|Mutnedjmet|Tuya (queen)|Nefertari|Isetnofret|Meritamen|Bintanath|Twosret|Tiye-Mereniset|Iset Ta-Hemdjert|Karomama II|Amenirdis I|Arsinoe II|Berenice II|Cleopatra I Syra|Cleopatra II|Cleopatra III|Cleopatra"],
+[["الأهرامات","Pyramids","Pyramiden","金字塔"],"Great Pyramid of Giza|Pyramid of Khafre|Pyramid of Menkaure|Great Sphinx of Giza|Pyramid of Djoser|Meidum|Bent Pyramid|Red Pyramid|Pyramid of Djedefre|Pyramid of Userkaf|Pyramid of Sahure|Pyramid of Neferirkare|Pyramid of Nyuserre|Pyramid of Unas|Pyramid of Teti|Pyramid of Pepi I|Pyramid of Pepi II|Pyramid of Amenemhat I|Pyramid of Senusret I|Black Pyramid|Hawara"],
+[["المعابد","Temples","Tempel","神庙"],"Karnak|Luxor Temple|Mortuary Temple of Hatshepsut|Abu Simbel|Ramesseum|Medinet Habu|Colossi of Memnon|Dendera Temple complex|Edfu Temple|Temple of Kom Ombo|Philae temple complex|Temple of Khnum|El Kab|Temple of Kalabsha|Wadi es-Sebua|Temple of Amada|Temple of Derr|Beit el-Wali|Temple of Seti I (Abydos)|Deir el-Medina|Temple of Hibis|Temple of the Oracle|Serapeum of Saqqara|Temple of Debod"],
+[["المقابر","Tombs","Gräber","陵墓"],"Valley of the Kings|Valley of the Queens|Saqqara|Giza pyramid complex|Abydos, Egypt|Beni Hasan|Amarna|Tombs of the Nobles (Luxor)|Qubbet el-Hawa|KV62|KV5|KV7|KV9|KV11|KV17|KV34|KV35|KV43|KV55|QV66|TT1|TT100|Mastaba of Ti|Tanis"],
+[["المتاحف","Museums","Museen","博物馆"],"Grand Egyptian Museum|Egyptian Museum|National Museum of Egyptian Civilization|Luxor Museum|Mummification Museum|Nubian Museum|Alexandria National Museum|Graeco-Roman Museum|Bibliotheca Alexandrina|Imhotep Museum|Royal Jewelry Museum|Museum of Islamic Art, Cairo|Coptic Museum"]
+];
+const $=s=>document.querySelector(s),cache={};
+let i=0,tab=0,total=null;
+const api=(l,p)=>fetch(`https://${l}.wikipedia.org/w/api.php?format=json&origin=*&action=query&redirects=1&${p}`).then(r=>r.json()).then(j=>j.query);
+async function batch(titles,l){
+ const p="titles="+encodeURIComponent(titles.join("|"))+"&prop=pageimages"+(l!=="en"?"|langlinks&lllang="+l+"&lllimit=500":"")+"&piprop=thumbnail&pithumbsize=500&pilimit=50";
+ const q=await api("en",p),map={};
+ [...(q.normalized||[]),...(q.redirects||[])].forEach(x=>map[x.from]=x.to);
+ const pages=Object.values(q.pages);
+ return titles.map(t=>{let n=t;while(map[n]&&map[n]!==n)n=map[n];const g=pages.find(x=>x.title===n)||{};const ll=g.langlinks?.[0]?.["*"];
+  return {t:n,img:g.thumbnail?.source,name:ll||n,lang:ll?l:"en"}});
+}
+async function render(){
+ const l=L[i],my=`${tab}-${l}`,titles=C[tab][1].split("|");
+ $("#head").textContent=`${C[tab][0][i]} (${titles.length})`;
+ $("#grid").innerHTML="";
+ document.querySelectorAll("#tabs button").forEach((b,n)=>{b.textContent=C[n][0][i];b.className=n===tab?"on":""});
+ for(let k=0;k<titles.length;k+=20){
+  const part=titles.slice(k,k+20),key=my+k;
+  let items;
+  try{items=cache[key]||=await batch(part,l)}catch(e){items=part.map(t=>({t,name:t,lang:"en"}))}
+  if(my!==`${tab}-${L[i]}`)return;
+  items.forEach(x=>{
+   const c=document.createElement("div");c.className="card";
+   if(x.img)c.style.backgroundImage=`url("${x.img}")`;else c.innerHTML="<i>𓋹</i>";
+   const b=document.createElement("b");b.textContent=x.name;c.append(b);
+   c.hidden=!x.name.toLowerCase().includes($("#q").value.toLowerCase());
+   c.onclick=()=>open_(x);$("#grid").append(c);
+  });
+ }
+}
+async function open_(x){
+ const d=$("#dlg");d.innerHTML="<h2>…</h2>";d.showModal();
+ const h=document.createElement("h2");h.textContent=x.name;
+ const p=document.createElement("p"),img=document.createElement("img");
+ try{const j=await fetch(`https://${x.lang}.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(x.name)}`).then(r=>r.json());
+  p.textContent=j.extract||"";if(j.thumbnail)img.src=j.thumbnail.source}catch(e){}
+ p.dir="auto";
+ const a=document.createElement("a");a.href=`https://${x.lang}.wikipedia.org/wiki/${encodeURIComponent(x.name)}`;a.target="_blank";a.textContent=U.src[i];
+ const b=document.createElement("button");b.textContent=U.close[i];b.onclick=()=>d.close();
+ d.replaceChildren(h,img,p,a,document.createElement("br"),b);
+}
+async function cover(title,el){
+ try{const j=await fetch("https://en.wikipedia.org/api/rest_v1/page/summary/"+encodeURIComponent(title)).then(r=>r.json());
+  const s=j.originalimage?.source||j.thumbnail?.source;
+  if(s){el.classList.add("shade");el.style.backgroundImage=`linear-gradient(transparent 30%,var(--bg)),url("${s}")`}}catch(e){}
+}
+function lang(n){
+ i=n;document.documentElement.lang=L[i];document.documentElement.dir=i?"ltr":"rtl";
+ document.querySelectorAll("[data-t]").forEach(e=>e.textContent=U[e.dataset.t][i]);
+ document.querySelectorAll("#langs button").forEach((b,k)=>b.className=k===i?"on":"");
+ $("#q").placeholder=U.search[i];$("#count").textContent=GOAT?(total??"…"):U.off[i];
+ render();
+}
+["العربية","English","Deutsch","中文"].forEach((s,n)=>{const b=document.createElement("button");b.textContent=s;b.onclick=()=>lang(n);$("#langs").append(b)});
+C.forEach((_,n)=>{const b=document.createElement("button");b.onclick=()=>{tab=n;$("#q").value="";render()};$("#tabs").append(b)});
+$("#q").oninput=()=>document.querySelectorAll(".card").forEach(c=>c.hidden=!c.textContent.toLowerCase().includes($("#q").value.toLowerCase()));
+cover("Giza pyramid complex",$("#hero"));cover("Grand Egyptian Museum",$("#gem"));
+if(GOAT){const base=`https://${GOAT}.goatcounter.com`,s=document.createElement("script");s.src="https://gc.zgo.at/count.js";s.dataset.goatcounter=base+"/count";document.body.append(s);$("#dash").href=base;
+ fetch(base+"/counter/TOTAL.json").then(r=>r.json()).then(j=>{total=j.count;$("#count").textContent=total}).catch(()=>{})}
+lang(0);
+</script>
+</body>
+</html>
