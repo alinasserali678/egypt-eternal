@@ -2,135 +2,189 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>مصر الخالدة | Egypt Eternal</title>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=El+Messiri:wght@400;700&display=swap" rel="stylesheet">
-<style>
-:root{--g:#d9b15f;--bg:#090806;--t:#f6efdd}
-*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--t);font-family:"El Messiri",Tahoma,sans-serif;line-height:1.7}
-a{color:var(--g);text-decoration:none}
-button,input{font:inherit;border:1px solid #d9b15f66;background:transparent;color:var(--t);border-radius:30px;padding:6px 18px}
-button{cursor:pointer}button.on{background:var(--g);color:#000}
-nav{position:sticky;top:0;z-index:5;background:#090806e6;backdrop-filter:blur(10px);padding:10px 4%;display:flex;gap:8px;overflow-x:auto;white-space:nowrap}
-.hero{min-height:92vh;display:flex;flex-direction:column;justify-content:flex-end;padding:8% 6%;background:#3a2a14 center/cover}
-.shade{background-image:linear-gradient(transparent 30%,var(--bg))}
-h1,h2{font-family:Cinzel,"El Messiri",serif;color:var(--g)}
-h1{font-size:clamp(2.6rem,9vw,7rem);line-height:1.15;text-shadow:0 4px 30px #000}
-h2{font-size:clamp(1.8rem,4vw,3rem);text-align:center;margin:50px 0 6px}
-main,.pad{padding:0 4%}
-#q{display:block;margin:18px auto;width:min(420px,100%)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
-.card{position:relative;height:310px;border:1px solid #d9b15f55;border-radius:110px 110px 12px 12px;overflow:hidden;cursor:pointer;background:#1c170f center top/cover;transition:.4s}
-.card:hover{transform:translateY(-8px);box-shadow:0 12px 40px #d9b15f44}
-.card i{position:absolute;top:35%;width:100%;text-align:center;font-size:4rem;color:#d9b15f66;font-style:normal}
-.card b{position:absolute;bottom:0;width:100%;padding:40px 10px 14px;text-align:center;background:linear-gradient(transparent,#000 70%)}
-.gem{min-height:70vh;margin-top:60px}
-.box{display:inline-block;border:1px solid var(--g);border-radius:16px;padding:20px 30px;margin:8px;text-align:center}
-dialog{margin:auto;max-width:600px;width:92%;max-height:85vh;background:#17130c;color:var(--t);border:1px solid var(--g);border-radius:18px;padding:22px}
-dialog img{display:block;max-width:100%;max-height:380px;margin:auto}
-footer{text-align:center;padding:50px 5%;margin-top:60px;border-top:1px solid #d9b15f55}
-</style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مصر الخالدة | Egypt Eternal — دليل معالم مصر ووجهاتها</title>
+<meta name="description" content="دليل عربي لمعالم مصر ووجهاتها: أهرامات الجيزة والكرنك وأبو سمبل والبحر الأحمر والواحات، مع معلومات عملية للزائر وصور بترخيص حر.">
+<meta name="theme-color" content="#0a0805">
+<meta property="og:title" content="مصر الخالدة | Egypt Eternal — دليل معالم مصر ووجهاتها">
+<meta property="og:description" content="دليل عربي لمعالم مصر ووجهاتها: أهرامات الجيزة والكرنك وأبو سمبل والبحر الأحمر والواحات، مع معلومات عملية للزائر وصور بترخيص حر.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_EG">
+<link rel="preload" href="fonts/messiri-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<nav id="langs"></nav>
-<header class="hero" id="hero"><h1 data-t="title"></h1><p data-t="sub"></p></header>
-<nav id="tabs"></nav>
-<main><h2 id="head"></h2><input id="q"><div class="grid" id="grid"></div></main>
-<section class="hero gem" id="gem"><h2 data-t="gem"></h2></section>
-<div class="pad" style="text-align:center">
-<h2 data-t="book"></h2>
-<a class="box" href="https://tickets.gem.eg" target="_blank" rel="noopener"><span data-t="gem"></span><br>tickets.gem.eg</a>
-<a class="box" href="https://egymonuments.com" target="_blank" rel="noopener"><span data-t="more"></span><br>egymonuments.com</a>
-<h2 data-t="stats"></h2><div class="box" id="count"></div> <a class="box" id="dash" target="_blank" data-t="countries"></a>
-</div>
-<footer><p data-t="note"></p><p>تم تصميم الموقع - عبد الرحمن ناصر - علي ناصر</p></footer>
-<dialog id="dlg"></dialog>
-<script>
-const GOAT=""; // كود موقعك في goatcounter.com
-const L=["ar","en","de","zh"];
-const U={
-title:["مصر الخالدة","ETERNAL EGYPT","EWIGES ÄGYPTEN","永恒埃及"],
-sub:["خمسة آلاف عام من العظمة في انتظارك","Five thousand years of wonder await you","Fünftausend Jahre Wunder erwarten dich","五千年的奇迹等待着你"],
-gem:["المتحف المصري الكبير","Grand Egyptian Museum","Großes Ägyptisches Museum","大埃及博物馆"],
-book:["احجز تذكرتك","Book your ticket","Ticket buchen","预订门票"],
-more:["المتاحف والمواقع الأثرية","Museums and sites","Museen und Stätten","博物馆与古迹"],
-stats:["زوار الموقع","Visitors","Besucher","访客"],
-countries:["أكثر الدول زيارة","Top countries","Top-Länder","主要访客国家"],
-off:["العداد غير مفعّل بعد","Counter not activated yet","Zähler noch nicht aktiv","计数器尚未启用"],
-search:["ابحث...","Search...","Suchen...","搜索…"],
-src:["المصدر: ويكيبيديا","Source: Wikipedia","Quelle: Wikipedia","来源：维基百科"],
-close:["إغلاق","Close","Schließen","关闭"],
-note:["هذا موقع غير رسمي ولا يتبع أي جهة حكومية.","This is an unofficial website, not affiliated with any government body.","Dies ist eine inoffizielle Website ohne Verbindung zu Behörden.","本网站为非官方网站，与任何政府机构无关。"]
-};
-const C=[
-[["الفراعنة","Pharaohs","Pharaonen","法老"],"Narmer|Hor-Aha|Djer|Djet|Den (pharaoh)|Khasekhemwy|Djoser|Sneferu|Khufu|Djedefre|Khafre|Menkaure|Shepseskaf|Userkaf|Sahure|Neferirkare Kakai|Nyuserre Ini|Djedkare Isesi|Unas|Teti|Pepi I Meryre|Merenre Nemtyemsaf I|Pepi II|Mentuhotep II|Mentuhotep III|Amenemhat I|Senusret I|Amenemhat II|Senusret II|Senusret III|Amenemhat III|Amenemhat IV|Hor|Sobekhotep IV|Neferhotep I|Apepi|Seqenenre Tao|Kamose|Ahmose I|Amenhotep I|Thutmose I|Thutmose II|Thutmose III|Amenhotep II|Thutmose IV|Amenhotep III|Akhenaten|Smenkhkare|Tutankhamun|Ay|Horemheb|Ramesses I|Seti I|Ramesses II|Merneptah|Seti II|Siptah|Setnakhte|Ramesses III|Ramesses IV|Ramesses V|Ramesses VI|Ramesses VII|Ramesses VIII|Ramesses IX|Ramesses X|Ramesses XI|Smendes|Psusennes I|Amenemope (pharaoh)|Siamun|Shoshenq I|Osorkon I|Osorkon II|Piye|Shabaka|Shebitku|Taharqa|Tantamani|Psamtik I|Necho II|Psamtik II|Apries|Amasis II|Psamtik III|Amyrtaeus|Nepherites I|Hakor|Nectanebo I|Teos of Egypt|Nectanebo II|Alexander the Great|Ptolemy I Soter|Ptolemy II Philadelphus|Ptolemy III Euergetes|Ptolemy IV Philopator|Ptolemy V Epiphanes|Ptolemy VI Philometor|Ptolemy VIII Physcon|Ptolemy XII Auletes"],
-[["الملكات","Queens","Königinnen","王后与女王"],"Neithhotep|Merneith|Hetepheres I|Meresankh III|Khentkaus I|Ankhesenpepi II|Nitocris|Sobekneferu|Tetisheri|Ahhotep I|Ahmose-Nefertari|Ahmose (queen)|Hatshepsut|Mutemwiya|Tiye|Nefertiti|Kiya|Meritaten|Ankhesenamun|Mutnedjmet|Tuya (queen)|Nefertari|Isetnofret|Meritamen|Bintanath|Twosret|Tiye-Mereniset|Iset Ta-Hemdjert|Karomama II|Amenirdis I|Arsinoe II|Berenice II|Cleopatra I Syra|Cleopatra II|Cleopatra III|Cleopatra"],
-[["الأهرامات","Pyramids","Pyramiden","金字塔"],"Great Pyramid of Giza|Pyramid of Khafre|Pyramid of Menkaure|Great Sphinx of Giza|Pyramid of Djoser|Meidum|Bent Pyramid|Red Pyramid|Pyramid of Djedefre|Pyramid of Userkaf|Pyramid of Sahure|Pyramid of Neferirkare|Pyramid of Nyuserre|Pyramid of Unas|Pyramid of Teti|Pyramid of Pepi I|Pyramid of Pepi II|Pyramid of Amenemhat I|Pyramid of Senusret I|Black Pyramid|Hawara"],
-[["المعابد","Temples","Tempel","神庙"],"Karnak|Luxor Temple|Mortuary Temple of Hatshepsut|Abu Simbel|Ramesseum|Medinet Habu|Colossi of Memnon|Dendera Temple complex|Edfu Temple|Temple of Kom Ombo|Philae temple complex|Temple of Khnum|El Kab|Temple of Kalabsha|Wadi es-Sebua|Temple of Amada|Temple of Derr|Beit el-Wali|Temple of Seti I (Abydos)|Deir el-Medina|Temple of Hibis|Temple of the Oracle|Serapeum of Saqqara|Temple of Debod"],
-[["المقابر","Tombs","Gräber","陵墓"],"Valley of the Kings|Valley of the Queens|Saqqara|Giza pyramid complex|Abydos, Egypt|Beni Hasan|Amarna|Tombs of the Nobles (Luxor)|Qubbet el-Hawa|KV62|KV5|KV7|KV9|KV11|KV17|KV34|KV35|KV43|KV55|QV66|TT1|TT100|Mastaba of Ti|Tanis"],
-[["المتاحف","Museums","Museen","博物馆"],"Grand Egyptian Museum|Egyptian Museum|National Museum of Egyptian Civilization|Luxor Museum|Mummification Museum|Nubian Museum|Alexandria National Museum|Graeco-Roman Museum|Bibliotheca Alexandrina|Imhotep Museum|Royal Jewelry Museum|Museum of Islamic Art, Cairo|Coptic Museum"]
-];
-const $=s=>document.querySelector(s),cache={};
-let i=0,tab=0,total=null;
-const api=(l,p)=>fetch(`https://${l}.wikipedia.org/w/api.php?format=json&origin=*&action=query&redirects=1&${p}`).then(r=>r.json()).then(j=>j.query);
-async function batch(titles,l){
- const p="titles="+encodeURIComponent(titles.join("|"))+"&prop=pageimages"+(l!=="en"?"|langlinks&lllang="+l+"&lllimit=500":"")+"&piprop=thumbnail&pithumbsize=500&pilimit=50";
- const q=await api("en",p),map={};
- [...(q.normalized||[]),...(q.redirects||[])].forEach(x=>map[x.from]=x.to);
- const pages=Object.values(q.pages);
- return titles.map(t=>{let n=t;while(map[n]&&map[n]!==n)n=map[n];const g=pages.find(x=>x.title===n)||{};const ll=g.langlinks?.[0]?.["*"];
-  return {t:n,img:g.thumbnail?.source,name:ll||n,lang:ll?l:"en"}});
-}
-async function render(){
- const l=L[i],my=`${tab}-${l}`,titles=C[tab][1].split("|");
- $("#head").textContent=`${C[tab][0][i]} (${titles.length})`;
- $("#grid").innerHTML="";
- document.querySelectorAll("#tabs button").forEach((b,n)=>{b.textContent=C[n][0][i];b.className=n===tab?"on":""});
- for(let k=0;k<titles.length;k+=20){
-  const part=titles.slice(k,k+20),key=my+k;
-  let items;
-  try{items=cache[key]||=await batch(part,l)}catch(e){items=part.map(t=>({t,name:t,lang:"en"}))}
-  if(my!==`${tab}-${L[i]}`)return;
-  items.forEach(x=>{
-   const c=document.createElement("div");c.className="card";
-   if(x.img)c.style.backgroundImage=`url("${x.img}")`;else c.innerHTML="<i>𓋹</i>";
-   const b=document.createElement("b");b.textContent=x.name;c.append(b);
-   c.hidden=!x.name.toLowerCase().includes($("#q").value.toLowerCase());
-   c.onclick=()=>open_(x);$("#grid").append(c);
-  });
- }
-}
-async function open_(x){
- const d=$("#dlg");d.innerHTML="<h2>…</h2>";d.showModal();
- const h=document.createElement("h2");h.textContent=x.name;
- const p=document.createElement("p"),img=document.createElement("img");
- try{const j=await fetch(`https://${x.lang}.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(x.name)}`).then(r=>r.json());
-  p.textContent=j.extract||"";if(j.thumbnail)img.src=j.thumbnail.source}catch(e){}
- p.dir="auto";
- const a=document.createElement("a");a.href=`https://${x.lang}.wikipedia.org/wiki/${encodeURIComponent(x.name)}`;a.target="_blank";a.textContent=U.src[i];
- const b=document.createElement("button");b.textContent=U.close[i];b.onclick=()=>d.close();
- d.replaceChildren(h,img,p,a,document.createElement("br"),b);
-}
-async function cover(title,el){
- try{const j=await fetch("https://en.wikipedia.org/api/rest_v1/page/summary/"+encodeURIComponent(title)).then(r=>r.json());
-  const s=j.originalimage?.source||j.thumbnail?.source;
-  if(s){el.classList.add("shade");el.style.backgroundImage=`linear-gradient(transparent 30%,var(--bg)),url("${s}")`}}catch(e){}
-}
-function lang(n){
- i=n;document.documentElement.lang=L[i];document.documentElement.dir=i?"ltr":"rtl";
- document.querySelectorAll("[data-t]").forEach(e=>e.textContent=U[e.dataset.t][i]);
- document.querySelectorAll("#langs button").forEach((b,k)=>b.className=k===i?"on":"");
- $("#q").placeholder=U.search[i];$("#count").textContent=GOAT?(total??"…"):U.off[i];
- render();
-}
-["العربية","English","Deutsch","中文"].forEach((s,n)=>{const b=document.createElement("button");b.textContent=s;b.onclick=()=>lang(n);$("#langs").append(b)});
-C.forEach((_,n)=>{const b=document.createElement("button");b.onclick=()=>{tab=n;$("#q").value="";render()};$("#tabs").append(b)});
-$("#q").oninput=()=>document.querySelectorAll(".card").forEach(c=>c.hidden=!c.textContent.toLowerCase().includes($("#q").value.toLowerCase()));
-cover("Giza pyramid complex",$("#hero"));cover("Grand Egyptian Museum",$("#gem"));
-if(GOAT){const base=`https://${GOAT}.goatcounter.com`,s=document.createElement("script");s.src="https://gc.zgo.at/count.js";s.dataset.goatcounter=base+"/count";document.body.append(s);$("#dash").href=base;
- fetch(base+"/counter/TOTAL.json").then(r=>r.json()).then(j=>{total=j.count;$("#count").textContent=total}).catch(()=>{})}
-lang(0);
-</script>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+<header class="site-head">
+  <div class="wrap site-head__inner">
+    <a class="brand" href="index.html">
+      <span class="brand__ar">مصر الخالدة</span>
+      <span class="brand__en">EGYPT ETERNAL</span>
+    </a>
+    <div class="langs" role="group" aria-label="Language / اللغة">
+      <a class="lang" href="explorer.html" hreflang="ar" aria-current="true">ع</a>
+      <a class="lang" href="explorer.html?lang=en" hreflang="en">EN</a>
+      <a class="lang" href="explorer.html?lang=de" hreflang="de">DE</a>
+      <a class="lang" href="explorer.html?lang=zh" hreflang="zh">中文</a>
+    </div>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="nav-toggle__bars" aria-hidden="true"></span> القائمة
+    </button>
+    <nav class="nav" id="site-nav" aria-label="التنقل الرئيسي">
+      <ul class="nav__list">
+        <li><a href="index.html" aria-current="page">الرئيسية</a></li>
+        <li><a href="monuments.html">المعالم والآثار</a></li>
+        <li><a href="destinations.html">الوجهات والتجارب</a></li>
+        <li><a href="governorates.html">المحافظات والأقاليم</a></li>
+        <li><a href="practical.html">دليل الزائر</a></li>
+        <li><a href="gallery.html">معرض الصور</a></li>
+        <li><a href="explorer.html">الموسوعة</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="hero">
+  <div class="hero__media"><img src="images/hero-giza.jpg" alt="أهرامات الجيزة عند الغروب" width="1900" height="792" decoding="async" loading="eager" fetchpriority="high"></div>
+  <div class="wrap hero__inner">
+    <p class="hero__kicker latin">EGYPT ETERNAL</p>
+    <h1>مصر الخالدة</h1>
+    <p class="hero__sub">خمسة آلاف عام من العمارة والكتابة والزراعة على ضفاف نهر واحد. من أهرامات الجيزة إلى شعاب البحر الأحمر.</p>
+    <div class="hero__cta"><a class="btn btn--solid" href="monuments.html">ابدأ من المعالم</a><a class="btn" href="destinations.html">الوجهات والتجارب</a></div>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <div class="section__head">
+      <p class="eyebrow"><span class="eyebrow__num">01</span></p>
+      <h2>بلد بطول تاريخه</h2>
+      
+    </div>
+    
+    <div class="prose">
+      <p>مصر ليست متحفاً مفتوحاً فقط. هي بلد يعيش فيه أكثر من مئة مليون إنسان على شريط أخضر لا يتجاوز عرضه بضعة كيلومترات في بعض المواضع، تحيط به صحراء من الشرق والغرب وبحران من الشمال والشرق.</p>
+      <p>على هذا الشريط قامت واحدة من أقدم الحضارات التي تركت أثراً مكتوباً: هيروغليفية على جدران المعابد، ونصوص جنائزية داخل الأهرامات، وحسابات زراعية على أوراق البردي. ثم جاء اليونانيون والرومان والأقباط والعرب والمماليك والعثمانيون، فترك كل منهم طبقة معمارية ودينية ما زالت قائمة.</p>
+      <p>اليوم يمكن للزائر أن يقف عند هرم بني قبل 4500 سنة في الصباح، ويغوص في شعاب مرجانية عمرها آلاف السنين بعد الظهر، ويتعشى في سوق من القرن الرابع عشر في المساء. هذه الصفحة دليل لتلك الطبقات، موزّعاً على صفحات المعالم والوجهات والمحافظات ودليل الزائر.</p>
+    </div>
+    <ul class="stats" style="margin-top:28px">
+      <li><b>7</b><span>مواقع على قائمة التراث العالمي لليونسكو</span></li>
+      <li><b>27</b><span>محافظة بين الدلتا والصعيد والصحراء</span></li>
+      <li><b>1,500 كم</b><span>طول نهر النيل داخل مصر</span></li>
+      <li><b>2,300</b><span>سنة بين آخر هرم وأول مسجد</span></li>
+    </ul>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <div class="section__head">
+      <p class="eyebrow"><span class="eyebrow__num">02</span></p>
+      <h2>أين تبدأ</h2>
+      <p class="lede">ستة أماكن تشرح مصر وحدها تقريباً، من الأهرامات إلى سوق مملوكي.</p>
+    </div>
+    <div class="grid"><article class="card"><div class="card__media"><img src="images/pyramids.jpg" alt="أهرامات الجيزة" width="1200" height="500" decoding="async" loading="lazy"></div><div class="card__body"><h3>أهرامات الجيزة</h3><p>آخر ما بقي من عجائب الدنيا السبع القديمة، وأكبر بناء حجري صنعه الإنسان.</p></div></article><article class="card"><div class="card__media"><img src="images/gem.jpg" alt="المتحف المصري الكبير" width="1200" height="900" decoding="async" loading="lazy"></div><div class="card__body"><h3>المتحف المصري الكبير</h3><p>أكبر متحف أثري في العالم، افتُتح كاملاً في نوفمبر 2025 قرب الأهرامات.</p></div></article><article class="card"><div class="card__media"><img src="images/karnak.jpg" alt="معبد الكرنك" width="1200" height="986" decoding="async" loading="lazy"></div><div class="card__body"><h3>معبد الكرنك</h3><p>أكبر مجمع معابد في العالم القديم، بناه المصريون على مدى ألفي عام.</p></div></article><article class="card"><div class="card__media"><img src="images/abu-simbel.jpg" alt="أبو سمبل" width="1200" height="900" decoding="async" loading="lazy"></div><div class="card__body"><h3>أبو سمبل</h3><p>معبدان نحتهما رمسيس الثاني في الصخر، ونُقلا حجراً حجراً لإنقاذهما من الغرق.</p></div></article><article class="card"><div class="card__media"><img src="images/khan.jpg" alt="خان الخليلي" width="1200" height="723" decoding="async" loading="lazy"></div><div class="card__body"><h3>خان الخليلي</h3><p>سوق من القرن الرابع عشر ما زال يعمل حتى اليوم في قلب القاهرة الفاطمية.</p></div></article><article class="card"><div class="card__media"><img src="images/alexandria.jpg" alt="الإسكندرية" width="1200" height="677" decoding="async" loading="lazy"></div><div class="card__body"><h3>الإسكندرية</h3><p>مدينة الإسكندر والمكتبة القديمة، على ساحل المتوسط بطول عشرين كيلومتراً.</p></div></article></div><p style="margin-top:22px"><a class="btn" href="monuments.html">كل المعالم والآثار ←</a></p>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <div class="section__head">
+      <p class="eyebrow"><span class="eyebrow__num">02</span></p>
+      <h2>خريطة مصر: أين تقع كل وجهة</h2>
+      <p class="lede">من ساحل المتوسط شمالاً إلى الحدود السودانية جنوباً، هذه مواقع الزيارة الأساسية وأسماء المحافظات التي تقع فيها.</p>
+    </div>
+    
+    <div class="map" id="map">
+      <figure class="map__figure"><svg viewBox="0 0 1000 1000" role="img" aria-labelledby="map-t map-d"><title id="map-t">خريطة مصر ومواقع الزيارة الرئيسية</title><desc id="map-d">خريطة مبسطة لحدود مصر مع ستة عشر موقعاً سياحياً مرقّماً</desc><path class="map__land" d="M749.2,145.7 L765.9,190.9 L769.3,210.5 L784.1,242.5 L795.2,284.7 L784.4,299.2 L776.3,345.7 L760.8,379.3 L762.6,407.1 L746.7,422.0 L749.8,427.0 L714.2,403.2 L699.9,381.1 L675.7,359.1 L672.0,325.2 L650.9,304.7 L646.0,290.9 L638.6,287.5 L636.9,265.1 L630.7,257.7 L628.7,242.6 L628.3,248.2 L621.5,249.0 L623.8,254.3 L611.4,276.5 L629.0,294.5 L634.6,315.4 L632.2,326.5 L645.3,342.2 L649.7,358.3 L659.4,365.6 L677.2,393.6 L699.1,413.5 L701.9,422.0 L693.3,419.4 L701.9,433.7 L695.0,433.7 L709.0,458.3 L719.6,466.3 L719.5,476.1 L731.0,494.3 L727.0,513.9 L732.3,517.3 L755.7,566.5 L770.7,588.9 L814.9,681.8 L813.8,687.8 L831.6,705.4 L839.0,719.5 L856.6,729.6 L860.5,736.1 L838.8,732.5 L838.6,768.9 L848.1,797.8 L818.6,826.3 L848.1,797.8 L853.5,814.5 L858.4,819.5 L857.8,815.3 L864.5,828.2 L891.7,838.5 L907.2,861.0 L940.0,884.5 L939.2,890.2 L546.4,890.2 L550.4,875.8 L545.5,871.5 L532.9,890.3 L81.1,890.2 L81.1,309.7 L72.6,283.7 L68.9,252.4 L60.0,228.8 L75.8,203.3 L82.1,180.1 L74.0,159.6 L71.6,134.6 L88.8,113.2 L93.3,109.7 L96.2,119.8 L111.4,122.1 L152.1,112.9 L249.7,132.0 L258.8,144.7 L274.2,148.2 L288.1,143.3 L293.5,154.8 L329.3,156.0 L372.8,176.7 L386.6,175.8 L407.1,166.3 L447.9,135.8 L455.3,140.8 L454.8,145.2 L463.7,143.5 L463.6,140.3 L455.8,140.3 L465.5,134.4 L467.7,122.5 L471.6,126.9 L469.0,121.7 L481.5,125.3 L513.1,115.4 L483.1,128.7 L495.8,131.4 L500.5,126.7 L513.6,127.5 L517.1,120.9 L523.6,122.9 L513.4,115.6 L522.0,113.6 L555.1,126.9 L583.1,120.7 L588.9,130.4 L601.5,138.9 L586.7,130.8 L579.1,119.8 L575.9,122.5 L578.4,128.1 L574.4,126.9 L578.4,129.1 L574.9,129.7 L576.9,134.2 L572.5,133.7 L570.3,139.8 L580.3,142.4 L581.8,147.7 L589.8,145.2 L588.2,152.4 L594.8,158.4 L594.1,155.2 L607.5,151.7 L607.5,141.3 L602.0,138.9 L611.0,140.8 L630.5,157.8 L653.9,150.2 L637.6,159.6 L653.9,153.7 L659.9,158.2 L663.8,151.9 L655.9,154.1 L667.1,146.9 L670.5,153.2 L668.8,159.1 L688.5,150.2 L701.9,153.5 L720.8,149.6 L745.7,137.4 L749.2,145.7 Z"></path><path class="map__land" d="M773.5,408.7 L776.0,411.5 L768.6,410.7 L766.6,405.4 L773.5,408.7 Z"></path><path class="map__land" d="M731.7,444.7 L733.5,449.4 L725.0,443.6 L731.7,444.7 Z"></path><circle class="map__dot-ring" cx="524.4" cy="245.2" r="17"></circle><circle class="map__dot" cx="524.4" cy="245.2" r="12"></circle><text class="map__num" x="524.4" y="250.2">1</text><circle class="map__dot-ring" cx="437.1" cy="146.6" r="17"></circle><circle class="map__dot" cx="437.1" cy="146.6" r="12"></circle><text class="map__num" x="437.1" y="151.6">2</text><circle class="map__dot-ring" cx="530.9" cy="254.0" r="17"></circle><circle class="map__dot" cx="530.9" cy="254.0" r="12"></circle><text class="map__num" x="530.9" y="259.0">3</text><circle class="map__dot-ring" cx="503.5" cy="299.3" r="17"></circle><circle class="map__dot" cx="503.5" cy="299.3" r="12"></circle><text class="map__num" x="503.5" y="304.3">4</text><circle class="map__dot-ring" cx="360.0" cy="376.8" r="17"></circle><circle class="map__dot" cx="360.0" cy="376.8" r="12"></circle><text class="map__num" x="360.0" y="381.8">5</text><circle class="map__dot-ring" cx="119.9" cy="308.2" r="17"></circle><circle class="map__dot" cx="119.9" cy="308.2" r="12"></circle><text class="map__num" x="119.9" y="313.2">6</text><circle class="map__dot-ring" cx="497.0" cy="425.3" r="17"></circle><circle class="map__dot" cx="497.0" cy="425.3" r="12"></circle><text class="map__num" x="497.0" y="430.3">7</text><circle class="map__dot-ring" cx="540.2" cy="522.3" r="17"></circle><circle class="map__dot" cx="540.2" cy="522.3" r="12"></circle><text class="map__num" x="540.2" y="527.3">8</text><circle class="map__dot-ring" cx="633.2" cy="591.7" r="17"></circle><circle class="map__dot" cx="633.2" cy="591.7" r="12"></circle><text class="map__num" x="633.2" y="596.7">9</text><circle class="map__dot-ring" cx="652.0" cy="721.0" r="17"></circle><circle class="map__dot" cx="652.0" cy="721.0" r="12"></circle><text class="map__num" x="652.0" y="726.0">10</text><circle class="map__dot-ring" cx="559.7" cy="862.4" r="17"></circle><circle class="map__dot" cx="559.7" cy="862.4" r="12"></circle><text class="map__num" x="559.7" y="867.4">11</text><circle class="map__dot-ring" cx="717.6" cy="464.9" r="17"></circle><circle class="map__dot" cx="717.6" cy="464.9" r="12"></circle><text class="map__num" x="717.6" y="469.9">12</text><circle class="map__dot-ring" cx="755.1" cy="411.6" r="17"></circle><circle class="map__dot" cx="755.1" cy="411.6" r="12"></circle><text class="map__num" x="755.1" y="416.6">13</text><circle class="map__dot-ring" cx="727.7" cy="360.7" r="17"></circle><circle class="map__dot" cx="727.7" cy="360.7" r="12"></circle><text class="map__num" x="727.7" y="365.7">14</text><circle class="map__dot-ring" cx="262.7" cy="461.7" r="17"></circle><circle class="map__dot" cx="262.7" cy="461.7" r="12"></circle><text class="map__num" x="262.7" y="466.7">15</text><circle class="map__dot-ring" cx="796.2" cy="641.8" r="17"></circle><circle class="map__dot" cx="796.2" cy="641.8" r="12"></circle><text class="map__num" x="796.2" y="646.8">16</text></svg></figure>
+      <ul class="map__legend"><li><b>1</b> القاهرة والجيزة</li><li><b>2</b> الإسكندرية</li><li><b>3</b> سقارة</li><li><b>4</b> الفيوم</li><li><b>5</b> الواحات البحرية</li><li><b>6</b> سيوة</li><li><b>7</b> المنيا وتل العمارنة</li><li><b>8</b> أسيوط وأبيدوس</li><li><b>9</b> الأقصر</li><li><b>10</b> أسوان</li><li><b>11</b> أبو سمبل</li><li><b>12</b> البحر الأحمر والغردقة</li><li><b>13</b> شرم الشيخ</li><li><b>14</b> سانت كاترين</li><li><b>15</b> الصحراء البيضاء</li><li><b>16</b> مرسى علم</li></ul>
+    </div>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <div class="section__head">
+      <p class="eyebrow"><span class="eyebrow__num">03</span></p>
+      <h2>تجارب جاهزة</h2>
+      <p class="lede">برامج نموذجية بمدد وأسعار تقديرية للفرد، يمكن ترتيبها مع أي منظّم سياحي محلي.</p>
+    </div>
+    <div class="grid"><article class="card"><div class="card__media"><img src="images/pyramids.jpg" alt="جولة الأهرامات وأبو الهول" width="1200" height="500" decoding="async" loading="lazy"><span class="tag">٤ ساعات</span></div><div class="card__body"><h3>جولة الأهرامات وأبو الهول</h3><p>نصف يوم مع مرشد في هضبة الجيزة: الأهرامات الثلاثة، أبو الهول، ووقفة عند بانوراما الهضبة. تشمل التوصيل من الفندق داخل القاهرة.</p><div class="card__meta"><span>⏱ ٤ ساعات</span><span>💵 من 1,200 ج.م</span></div></div></article><article class="card"><div class="card__media"><img src="images/luxor-temple.jpg" alt="الأقصر: الكرنك ووادي الملوك" width="1200" height="803" decoding="async" loading="lazy"><span class="tag">يوم كامل</span></div><div class="card__body"><h3>الأقصر: الكرنك ووادي الملوك</h3><p>يوم كامل بين الضفتين: الكرنك صباحاً، عبور بالنيل، ثم وادي الملوك والدير البحري وتمثالا ممنون. تذكرة المعبد والمقابر على الزائر.</p><div class="card__meta"><span>⏱ يوم كامل</span><span>💵 من 2,400 ج.م</span></div></div></article><article class="card"><div class="card__media"><img src="images/abu-simbel.jpg" alt="أبو سمبل عند الشروق" width="1200" height="900" decoding="async" loading="lazy"><span class="tag">٨ ساعات</span></div><div class="card__body"><h3>أبو سمبل عند الشروق</h3><p>انطلاق من أسوان قبل الفجر للوصول إلى المعبدين مع أول ضوء، والعودة قبل الظهيرة. الطريق صحراوي مستقييم بطول 280 كيلومتراً.</p><div class="card__meta"><span>⏱ ٨ ساعات</span><span>💵 من 1,600 ج.م</span></div></div></article><article class="card"><div class="card__media"><img src="images/nile.jpg" alt="رحلة نيلية بين الأقصر وأسوان" width="1200" height="802" decoding="async" loading="lazy"><span class="tag">٤ ليالٍ</span></div><div class="card__body"><h3>رحلة نيلية بين الأقصر وأسوان</h3><p>أربع ليالٍ على النيل بين الأقصر وأسوان، مع توقف في إدفو وكوم أمبو. تشمل الإقامة والوجبات والزيارات الأثرية والمرشد.</p><div class="card__meta"><span>⏱ ٤ ليالٍ</span><span>💵 من 18,000 ج.م</span></div></div></article></div><p style="margin-top:20px"><a class="btn" href="destinations.html#experiences">كل التجارب ←</a></p>
+  </div>
+</section>
+<section class="section section--alt">
+  <div class="wrap">
+    <div class="section__head">
+      <p class="eyebrow"><span class="eyebrow__num">04</span></p>
+      <h2>من المعرض</h2>
+      <p class="lede">صور من مواقع مختلفة، وكلها بترخيص حر ومنسوبة لأصحابها.</p>
+    </div>
+    <div class="gallery"><figure><a href="gallery.html"><img src="images/hero-simbel.jpg" alt="معبد أبو سمبل عند الفجر، واجهة رمسيس الثاني" width="1900" height="1425" decoding="async" loading="lazy"></a><figcaption>معبد أبو سمبل عند الفجر، واجهة رمسيس الثاني</figcaption></figure><figure><a href="gallery.html"><img src="images/karnak-columns.jpg" alt="قاعة الأعمدة الكبرى في الكرنك" width="1200" height="843" decoding="async" loading="lazy"></a><figcaption>قاعة الأعمدة الكبرى في الكرنك</figcaption></figure><figure><a href="gallery.html"><img src="images/tut-mask.jpg" alt="قناع توت عنخ آمون في المتحف المصري الكبير" width="1200" height="789" decoding="async" loading="lazy"></a><figcaption>قناع توت عنخ آمون في المتحف المصري الكبير</figcaption></figure><figure><a href="gallery.html"><img src="images/siwa.jpg" alt="قلعة شالي الطينية في واحة سيوة" width="1200" height="800" decoding="async" loading="lazy"></a><figcaption>قلعة شالي الطينية في واحة سيوة</figcaption></figure><figure><a href="gallery.html"><img src="images/white-desert.jpg" alt="تشكيلات الصحراء البيضاء قرب الفرافرة" width="1200" height="800" decoding="async" loading="lazy"></a><figcaption>تشكيلات الصحراء البيضاء قرب الفرافرة</figcaption></figure><figure><a href="gallery.html"><img src="images/felucca.jpg" alt="فلوكة على النيل عند أسوان" width="1200" height="797" decoding="async" loading="lazy"></a><figcaption>فلوكة على النيل عند أسوان</figcaption></figure></div><p style="margin-top:20px"><a class="btn" href="gallery.html">المعرض الكامل ←</a></p>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <div class="section__head">
+      <p class="eyebrow"><span class="eyebrow__num">06</span></p>
+      <h2>قبل أن تسافر</h2>
+      <p class="lede">أربعة أسئلة يسألها كل زائر، وإجاباتها المختصرة. التفاصيل الكاملة في دليل الزائر.</p>
+    </div>
+    
+    <div class="practical">
+      <div class="panel"><h3>متى أذهب؟</h3>
+        <p>من نوفمبر إلى مارس أفضل وقت للآثار في القاهرة والأقصر وأسوان. البحر الأحمر جيد طوال العام، والصيف حار جداً في الصعيد.</p>
+        <p><a href="practical.html#when">تفاصيل المواسم ←</a></p></div>
+      <div class="panel"><h3>كم أحتاج من الوقت؟</h3>
+        <p>أسبوع يكفي لثلاث مدن: القاهرة ثم الأقصر ثم أسوان. عشرة أيام تسمح بإضافة البحر الأحمر أو واحة سيوة.</p>
+        <p><a href="practical.html#getting">التنقل بين المدن ←</a></p></div>
+      <div class="panel"><h3>هل أحتاج مرشداً؟</h3>
+        <p>في الكرنك ووادي الملوك والمتحف الكبير، المرشد المرخّص يضيف الكثير. في المواقع الصغيرة يمكن الاعتماد على اللوحات.</p>
+        <p><a href="practical.html#tickets">التذاكر والمواقع ←</a></p></div>
+      <div class="panel"><h3>ماذا آكل؟</h3>
+        <p>الكشري والملوخية والطعمية والفول، والسمك في الإسكندرية والغردقة. المطاعم الشعبية أرخص وأصدق من مطاعم الفنادق.</p>
+        <p><a href="destinations.html">أين تأكل وتسكن ←</a></p></div>
+    </div>
+  </div>
+</section>
+<section class="section section--tight">
+  <div class="wrap" style="text-align:center">
+    <p class="eyebrow" data-num="07" style="justify-content:center">زوار الموقع</p>
+    <p class="counter"><strong id="visitor-count">…</strong><span id="visitor-note">زيارة منذ إطلاق الموقع</span></p>
+  </div>
+</section>
+
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="site-foot__grid">
+      <div>
+        <h4>مصر الخالدة</h4>
+        <p>دليل عربي لمعالم مصر ووجهاتها، من أهرامات الجيزة إلى شواطئ البحر الأحمر وواحات الصحراء الغربية.</p>
+        <p>هذا موقع غير رسمي ولا يتبع أي جهة حكومية. تحقّق دائماً من المواعيد والأسعار على المواقع الرسمية قبل السفر.</p>
+      </div>
+      <div>
+        <h4>صفحات الموقع</h4>
+        <ul><li><a href="index.html">الرئيسية</a></li>
+        <li><a href="monuments.html">المعالم والآثار</a></li>
+        <li><a href="destinations.html">الوجهات والتجارب</a></li>
+        <li><a href="governorates.html">المحافظات والأقاليم</a></li>
+        <li><a href="practical.html">دليل الزائر</a></li>
+        <li><a href="gallery.html">معرض الصور</a></li>
+        <li><a href="explorer.html">الموسوعة</a></li></ul>
+      </div>
+      <div>
+        <h4>روابط رسمية</h4>
+        <ul>
+          <li><a href="https://egymonuments.com" rel="noopener nofollow" target="_blank">تذاكر المواقع الأثرية</a></li>
+          <li><a href="https://tickets.gem.eg" rel="noopener nofollow" target="_blank">تذاكر المتحف المصري الكبير</a></li>
+          <li><a href="https://whc.unesco.org/en/statesparties/EG" rel="noopener nofollow" target="_blank">مواقع مصر على قائمة اليونسكو</a></li>
+          <li><a href="https://visa2egypt.gov.eg" rel="noopener nofollow" target="_blank">التأشيرة الإلكترونية</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="site-foot__legal">
+      <span>تم تصميم الموقع - عبد الرحمن ناصر - علي ناصر</span>
+      <span>الصور من ويكيميديا كومنز برخص حرة، وكل صورة منسوبة إلى مصدرها.</span>
+      <span>© <span id="year">2026</span> مصر الخالدة</span>
+    </div>
+  </div>
+</footer>
+<script src="js/main.js" defer></script>
 </body>
 </html>
